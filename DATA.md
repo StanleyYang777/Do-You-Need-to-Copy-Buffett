@@ -24,10 +24,12 @@ The downloader requests the files listed in [strategies.csv](inputs/strategies.c
 
 - [French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) supplies value-weighted sorts, the market and bills. The first monthly return block in each archive is used.
 - [Global-q](https://global-q.org/testingportfolios.html) supplies mom_monthly_2025.zip, fric_monthly_2025.zip and prof_monthly_2025.zip. For the last file the importer selects portf_gpa_monthly_2025.csv and rank 10. Alternatively, provide raw/GPA.csv with columns month,GPA containing monthly decimal returns for the highest value-weighted gross-profit-to-assets decile from 1968-01 to 2025-12. No other sort is substituted.
-- [AQR](https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Factors-Monthly) supplies the six size and quality portfolios and the RF worksheet of the factors file. U.S. high-quality returns include bills.
+- [AQR](https://www.aqr.com/Insights/Datasets/Quality-Minus-Junk-Factors-Monthly) supplies the six size and quality portfolios and the RF worksheet of the factors file. Add back AQR’s own bill return once when forming QUAL. Use French’s RF for cash and borrowing.
 - Goyal.xlsx uses the 2025 edition of the Monthly worksheet. The ret column contains the historical S&P portfolio return.
 
 The reference audit rebuilt 28 of 29 portfolios from fresh publisher downloads. The profitability archive returned a browser verification page. The audit reused the matching GPA column from the existing research snapshot for that series. Subsequent data editions may differ. If a workbook changes, inspect it before changing the parser.
+
+A separate check of the previous draft subsequently obtained the Global-q archive, including GPA. The archived GPA portfolio matched all 696 observations of that extract. The public repository omits provider downloads.
 
 ## 3. Prices
 
@@ -47,6 +49,7 @@ Obtain the original [MSCI](https://www.msci.com/indexes) History Index workbook 
 python reproduce.py --msci raw/historyIndex.xls
 python checks.py --msci raw/historyIndex.xls
 python comparisons.py
+python sensitivity.py
 python audit.py
 python check_costs.py --f1
 python rebuild_tables.py
@@ -57,6 +60,9 @@ Without MSCI, `python reproduce.py` builds the other calculations in results_wit
 
 This revision was checked using archived monthly research inputs, the original MSCI export, independent recursions, and all 31 table comparisons. The earlier download audit is described above. This is a portfolio-level reconstruction. It starts from prepared accounting observations, fiscal-year assignments and modeled trading inputs. Those inputs are provided here. See [cost inputs and assumptions](COSTS.md) for the checks available before and after rebuilding the monthly accounts. The release contains no raw market price history, provider workbooks, API keys or private manuscript.
 
-For the controls that do not require the global series, run `python comparisons.py --folder results_without_msci` after the reduced rebuild. This regenerates the dated premiums, paired windows, fixed cohorts and annual ratios. The complete display comparison needs all assets, including the original global benchmark.
+For the controls that do not require the global series, run `python comparisons.py --folder results_without_msci` and `python sensitivity.py --folder results_without_msci` after the reduced rebuild. This regenerates the dated premiums, paired windows, fixed cohorts and annual ratios. The complete display comparison needs all assets, including the original global benchmark.
 
 A table or assertion mismatch can signal a different vendor revision. Compare the input date ranges and definitions before drawing a substantive conclusion. The public CSVs under data are derived results. The release does not carry an archival license for the vendor feeds.
+
+
+[The sensitivity guide](SENSITIVITY.md) describes the four additional CSVs. The cost and endpoint tests recalculate growth from monthly inputs, preserving the original entry dates. The historical test varies the ceiling and financing ratio. The publication check groups paired changes by study and tests the influence of BMXOP.

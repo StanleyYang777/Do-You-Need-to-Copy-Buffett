@@ -16,13 +16,15 @@ Assume the two legs trade equal amounts and face equal costs. Reported turnover 
 - SMB_L uses SIZE. HML_L, RMW_L and CMA_L use HML, RMW and CMA. QUAL uses RMW. BMXOP splits the allocation between BM5 and OP5. FF3 averages MKT, SIZE and HML. CAR4 adds MOM at equal weight. FF5 uses MKT, SIZE, HML, RMW and CMA at equal weight.
 - MOM66 replaces one of six cohorts each month, so purchases plus sales are 2/6 of exposure. Keep the unit spread from the monthly six-month momentum decile sort.
 - TV1 and IV1 use TV10 and IV10. The corresponding _20 portfolios use TV5 and IV5. For 60-day portfolios, give half the weight to that monthly proxy and half to ALT10 or ALT5. VR1 and VR60 average their respective total and residual volatility proxies.
-- MKT assumes 2.1% annual turnover on one side, or 0.021 × 2 / 12 = 0.0035 per month for purchases plus sales. The half-spread is the monthly median across PE, BM, CF, AG, BETA and DP. Scaled indices and funds use this allowance. It may duplicate costs already embedded in fund prices. Unlevered funds and indices receive no additional charge. Long-only stock sorts pay the modeled cost even at 1× in the publication experiment.
+- I treat the French broad market (MKT) as a stock portfolio in Table D1 even at 1×. MKT assumes 2.1% annual turnover on one side, or 0.021 × 2 / 12 = 0.0035 per month for purchases plus sales. The half-spread is the monthly median across PE, BM, CF, AG, BETA and DP. Scaled indices and funds use this allowance. It may duplicate costs already embedded in fund prices. Unlevered funds and indices receive no additional charge. The 0.35% measures traded dollars per dollar held. The charge equals that fraction times the estimated cost per dollar traded. Long-only stock sorts pay the modeled cost even at 1× in the publication experiment.
 
 ## Commission schedule
 
-For 1989–2006 use Kenneth R. French, [The Cost of Active Investing](https://doi.org/10.1111/j.1540-6261.2008.01368.x), [Table V](https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S2C-French-CostofActiveInvest-JF08.pdf#page=17). Multiply revenue per dollar of trading volume by the share of trading revenue attributable to exchange and OTC commissions. Halve the result to estimate a one-way commission. The paper supplies the inputs. This conversion is a modeling choice. In 2006, 0.5 × 11 × (12.2 + 13.7) / 32.1 gives 4.44 bp per dollar traded.
+For 1989–2006 use Kenneth R. French, [The Cost of Active Investing](https://doi.org/10.1111/j.1540-6261.2008.01368.x), [Table V](https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S2C-French-CostofActiveInvest-JF08.pdf#page=17). Multiply revenue per dollar of trading volume by the share of trading revenue attributable to exchange and OTC commissions. [Appendix E, p. 1572](https://mba.tuck.dartmouth.edu/bespeneckbo/default/AFA611-Eckbo%20web%20site/AFA611-S2C-French-CostofActiveInvest-JF08.pdf#page=36) describes why a transfer typically enters NYSE or Amex volume once even though there are two sides. I allocate half the aggregate commission estimate to the buyer and half to the seller. The equal split is my assumption. French discusses a separate adjustment to legacy Nasdaq volume. I do not infer a broker’s fee schedule from that adjustment. In 2006, 0.5 × 11 × (12.2 + 13.7) / 32.1 gives 4.44 bp per dollar traded.
 
 From 2007 onward the one-way commission is an assumption. It is 5 bp in 2007–2009, 3 bp in 2010–2019 and 1 bp in 2020–2025. These round amounts are scenarios, without a claim to reproduce retail fills. Divide bp by 10,000 for the decimal rate. The historical proxies are used to estimate expenses after the fact. They do not set portfolio weights.
+
+An alternative charges the full Table V estimate to each side through 2006 while keeping spreads and later commissions unchanged. The 29 eligible-date portfolios still yield 15 return and five joint matches. Doubling all estimated trading costs instead gives seven return and three joint matches. The comparison uses filing-based L1 and bills plus 100 bp throughout.
 
 ## What the investor pays
 
@@ -41,6 +43,10 @@ CAGR_pct = 100 * (product(1 + net_return) ** (12 / months) - 1)
 F1 uses multipliers 0, 1 and 2. Size, dates, borrowing rates and drift trades stay fixed within each row. Annualized charges are arithmetic means. CAGR compounds each monthly path, so the change in CAGR need not equal the annualized fee.
 
 For IV1, gross monthly turnover averaged 133.39%. At L1, the annual charge comprises 124.29 bp of underlying spread cost, 49.67 bp of commissions and 1.12 bp for exposure adjustments, totaling 175.08 bp. The separate interest charge is 25.84 bp. For SPY, turnover contributes 0.31 bp and rebalancing adds 0.73 bp. The common L1 path gives the same 25.84 bp interest charge. Figures may differ by 0.01 bp when rounded. Initial purchases, taxes, market impact, margin calls and refinancing fees are excluded.
+
+## Other cost assumptions
+
+The TV1_20 and IV1_20 return portfolios each average the two lowest deciles. TV5 and IV5 approximate their trading with a single quintile. To test this choice I substitute the corresponding TV10 or IV10 bottom-decile estimates of turnover and spread. I leave holdings, drift, financing and commissions fixed. These estimates do not measure the exact turnover of the mixture. See the [four sensitivity calculations](SENSITIVITY.md) for returns and drawdowns.
 
 ## Reproduce the checks
 

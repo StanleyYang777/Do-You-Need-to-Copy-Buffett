@@ -4,7 +4,7 @@
 
 Event is the month after the assigned paper or January after a publication recorded only by year. Start is the later of event and July 1989 when the trading schedule begins. Revisions to databases and earlier working papers can make these dates imperfect. Trial portfolios are long-only versions of research ideas, with retrospectively specified combinations.
 
-The 1970–1989 comparison deliberately gives all rules advance availability. It applies prior year-end financing in January and omits trading charges. The publication comparison starts the two portfolios and the market on the same date. Its before/after premium calculation uses gross, unlevered portfolio CAGR minus the broad U.S. market CAGR. The matched five- and ten-year tests require enough months on both sides.
+The 1970–1989 comparison deliberately gives all rules advance availability. It applies prior year-end financing in January and omits trading charges. Each Table 2 portfolio, Berkshire and its market benchmark start in the same month. Its before/after premium calculation uses gross, unlevered portfolio CAGR minus the broad U.S. market CAGR. The matched five- and ten-year tests require enough months on both sides.
 
 ## Financing and costs
 
@@ -12,11 +12,11 @@ L1 equals one plus the sum of insurance float and identifiable parent debt less 
 
 Monthly return equals the exposure times the portfolio return, plus interest on unused cash, less interest on borrowed amounts and estimated trading charges. A spread in annual basis points is divided by 120,000. Free waives all borrowing interest. Bills charges the bill rate. Base and High add 100 and 300 bp. Fixed 1.10× and 1.20× reset monthly.
 
-See [cost sources, assumptions and a worked example](COSTS.md). The trading schedule is a model. Charges combine a one-way half-spread and commission applied to underlying turnover and changes in exposure after drift. The initial exposure has no reset charge. Unlevered fund and index series use the published return, while long-only stock sorts also pay implementation costs without borrowing. The scaled index assumption is 0.35% turnover per month plus exposure adjustments. Taxes, market impact, funding interruptions and investor-specific loan terms are outside the test.
+See [cost sources, assumptions and a worked example](COSTS.md). The trading schedule is a model. Charges combine a one-way half-spread and commission applied to underlying turnover and changes in exposure after drift. The initial exposure has no reset charge. Unlevered fund and index series use the published return, while long-only stock sorts also pay implementation costs without borrowing. The scaled index and the French stock portfolio (MKT, including at 1×) use a turnover assumption of 0.35% of exposure per month plus exposure adjustments. This fraction measures trading volume. [The cost note](COSTS.md) explains the one-way commission allocation based on French (2008, Table V and Appendix E). Taxes, market impact, funding interruptions and investor-specific loan terms are outside the test.
 
 ## Trust proxy
 
-The [2013 Berkshire letter, PDF p. 19](https://www.berkshirehathaway.com/letters/2013ltr.pdf#page=19) recommended a low-cost S&P 500 fund and short-term government bonds for the trust. It [became public on March 1, 2014](https://www.berkshirehathaway.com/news/feb2714.pdf). The test begins in April. March requires the previous close, before publication. May delays entry another month. SPY, one-month bills and January rebalancing are research choices. The actual trust comparison has no borrowing. L1 and fixed leverage in data/trust.csv are separate experiments.
+The [2013 Berkshire letter, PDF p. 19](https://www.berkshirehathaway.com/letters/2013ltr.pdf#page=19) recommended a low-cost S&P 500 fund and short-term government bonds for the trust. It [became public on March 1, 2014](https://www.berkshirehathaway.com/news/feb2714.pdf). Buffett suggested Vanguard in the next sentence. The test uses SPY and begins in April 2014. March requires the previous close, before publication. May delays entry another month. SPY, one-month bills and January rebalancing are research choices. The main trust proxy has no borrowing. L1 and fixed leverage in data/trust.csv are separate experiments.
 
 ## Data and audit boundaries
 
@@ -28,6 +28,8 @@ The [2013 Berkshire letter, PDF p. 19](https://www.berkshirehathaway.com/letters
 ## Exact expressions and fields
 
 All monthly inputs are decimals. The market return in the publication test is the French market excess return plus RF. For M months, compound each series separately using 100 times the quantity `product(1 + r) ** (12/M) - 1`. The premium is the difference between these percentage rates. The post period includes the first month after the assigned publication. Equal windows take the nearest 60 or 120 observations on either side. The [portfolio key](data/portfolio_key.csv) describes holdings, while [prepare_factors.py](prepare_factors.py) specifies the provider columns and combination weights. The original studies motivate the choices. Some links lead to bibliographies or earlier working versions.
+
+For QUAL, average the two high-quality excess returns and add AQR’s bill return once to construct the portfolio. The cash and borrowing legs always use the French bill series. The [sensitivity results](SENSITIVITY.md) vary endpoint, trading charges, the leverage measure, leverage ceiling and publication sample separately.
 
 ### Annual balance sheet
 
@@ -49,6 +51,14 @@ L1N = L1 + N / E
 The annual F_signal series uses the reconstructed underwriting balance for 1967–1986, a prior-year comparative for 1987, and contemporaneous company observations thereafter. D is consolidated borrowing. C0 is group liquidity, S unsettled bill purchases, nci minority interests, and BE0 attributable book equity. L4 uses the adjusted liability perimeter. I and N add investment and net deferred taxes separately. The paper uses L1 as the baseline.
 
 [Disclosures](inputs/disclosures.csv) and [fiscal years used](inputs/fiscal_year_used.csv) translate annual ratios to monthly targets. For A, B, C and D the changes take effect in the next January, the first full month after a suitable report, the next July or the second January. The first archived B observation is a receipt-date proxy. Carry forward the last usable ratio. For B, L1 and L5 omit fiscal 1989, 1990, 1992 and 2001–2003. L2–L4 omit 1990. Apply the 3× ceiling only when assigning the return month.
+
+**Comparison with the literature.** [Frazzini, Kabiller and Pedersen (2018, pp. 39–40)](https://rpc.cfainstitute.org/sites/default/files/docs/research-reports/buffett-s-alpha.pdf) report average leverage of 1.7× using the market value of assets less cash divided by market equity. Their alternative measure, one plus debt and float divided by market equity, averages 1.4× and is closest in form to L3. L1 narrows the debt perimeter and subtracts parent and insurer liquidity. The two samples differ.
+
+**Exposure limit.** The 3× ceiling limits the sensitivity of a market-equity ratio when its denominator falls sharply. It is an assumed exposure constraint. In the 1970–1989 test only FY 1974 and FY 1975 L1 exceed 2.5×, giving capped exposures in 1975 and 1976. Both free-loan matches vanish at a 2.5× ceiling. The maximum filing-based L1 is 1.307×.
+
+**Timing and missing detail.** The FY 1988 receipt proxy of April 1, 1989 qualifies in May before the first return in July. FY 1990 lacks a usable date. Separate insurer cash for FY 1989 and 1992 comes from the following reports (1990, PDF p. 50 and 1993, PDF p. 56). The 2001 report (PDF p. 23) combines Insurance and Other, giving an upper bound of $5,313 million. FY 2002–2003 rely on the 2004 comparative (PDF p. 62). The archive therefore carries FY 2000 through March 2005 for narrow measures. Across FY 1988–2024, 31 narrow and 36 broad observations qualify. In 45 of 438 months the L1 input year is at least three calendar years behind the return year. Later consolidated detail can support a retrospective estimate while remaining ineligible on the original filing date.
+
+**FY 2024 illustration.** In USD millions, parent cash plus bills of 6,337 + 89,705 and insurer liquidity of 212,591 yield gross pool cash of 308,633. L1 is 1 + (171,000 + 21,091 − 308,633) / 978,424.4 = 0.8809 for March through December 2025. The [10-K, including K-119](https://www.sec.gov/Archives/edgar/data/1067983/000095017025025210/brka-20241231.htm) reports group unsettled bill purchases of 12,769. L1H assigns this entire amount to the pool for a lower cash bound of 295,864 and a ratio of 0.8939. The parent line of 6,510 also includes other liabilities, so the actual allocation cannot be inferred from it. I make no second adjustment for that line.
 
 ### Returns, drift and trading charges
 

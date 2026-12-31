@@ -1,6 +1,6 @@
 # Table index and notes
 
-The page numbers refer to the January 1, 2027 working paper. Dollar amounts use USD. A dash means no observation. For definitions, see [methods](METHODS.md).
+The page numbers refer to the January 1, 2027 working paper. Dollar amounts use USD. A dash means no observation. See [methods](METHODS.md) for definitions and [sensitivity tests](SENSITIVITY.md) for borrowing, trading, timing and sample choices.
 
 ## [Figure 1. Ten-year outcomes for a fixed set of twelve portfolios](figures/figure_1_decades.png)
 
@@ -8,7 +8,7 @@ Page 7
 
 Notes. Each date starts a 120-month investment. Panel A subtracts BRK.A’s CAGR from the median of the twelve Table 2A portfolios and from the S&P 500 Total Return Index, in percentage points. Panel B counts portfolios, from 0 to 12, at each start. The solid line counts those earning at least BRK.A’s CAGR. The dashed line counts the subset whose maximum drawdown was also no deeper. Panel B excludes the index. For the January 2006 start (vertical line), five of twelve matched growth through December 2015. None met both tests.
 
-Costs. Debt costs bills plus 100 bp at filing-based L1. Turnover and rebalancing incur a half-spread plus commission. I use Frey et al. for stock proxies and assume 0.35% monthly turnover for the index. One-way commissions follow French (2008, Table V) through 2006. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 thereafter (Table F1).
+Costs. Debt costs bills plus 100 bp at filing-based L1. Turnover and rebalancing incur a half-spread plus commission. I use Frey et al. for stock proxies and assume 0.35% monthly turnover for the index. Through 2006 I allocate half the French (2008, Table V) estimate to each side. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 thereafter (Table F1).
 
 [Cost formulas, assumptions and proxy sources](COSTS.md)
 
@@ -34,7 +34,7 @@ Page 3
 
 Notes. Each row starts in the indicated month and ends in December 2025. M counts monthly returns. BRK.A is Berkshire’s Class A stock. The six return columns report annualized compound growth in percent. The final two columns show the worst peak-to-trough loss at monthly closes (MDD, %, including initial wealth) for L1 +100 and BRK.A. A less negative MDD is better.
 
-1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Net returns deduct estimated turnover and adjustment costs using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
+1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Each of the 29 portfolios incurs estimated trading costs, including at 1×. I price turnover and rebalancing using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
 
 ## [Table 2B. Portfolios eligible from 2006 onward, through December 2025](tables/table_04.csv)
 
@@ -42,7 +42,7 @@ Page 4
 
 Notes. Each row starts in the indicated month and ends in December 2025. M counts monthly returns. BRK.A is Berkshire’s Class A stock. The six return columns report annualized compound growth in percent. The final two columns show the worst peak-to-trough loss at monthly closes (MDD, %, including initial wealth) for L1 +100 and BRK.A. A less negative MDD is better.
 
-1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Net returns deduct estimated turnover and adjustment costs using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
+1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Each of the 29 portfolios incurs estimated trading costs, including at 1×. I price turnover and rebalancing using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
 
 ## [Table 3 · Panel A. Every ten-year start available to each individual portfolio](tables/table_05.csv)
 
@@ -110,7 +110,7 @@ Notes. CAGRs and maximum month-end drawdowns (DD) are percentages. BRK.A earned 
 
 Page 9
 
-Notes. The first three numeric columns are CAGRs (%). The last three are maximum drawdown at monthly closes (%). The first row uses the full adjusted QQQ price history available for complete monthly returns. Other rows are selected subperiods. QQQ is a retrospective illustration of index composition.
+Notes. The first three numeric columns are CAGRs (%). The last three are maximum drawdown at monthly closes (%). The first row uses the full adjusted QQQ price history available for complete monthly returns. All three maximum losses for 2016–2025 are fully captured in the 2022 row.
 
 ## [Table 8. The cost of financing an investment in SPY](tables/table_15.csv)
 
@@ -142,7 +142,7 @@ Notes. History is the first month of the underlying series in the research inven
 
 Page 14
 
-Notes. History is the start of the source return series. The date rules in Table A1 determine when the portfolio enters the financed test. The volatility and profitability portfolios come from Global-q, French, and AQR as identified in the descriptions. Each explicit mixture uses equal weights reset monthly. Individual cells use value weights.
+Notes. History is the start of the source return series. The date rules in Table A1 determine when the portfolio enters the financed test. The volatility and profitability portfolios come from Global-q, French, and AQR as identified in the descriptions. Mixtures reset to equal weights monthly. For QUAL I average two high-quality excess returns and add AQR’s bill return once. I use French’s bill return for all cash and borrowing, including QUAL.
 
 ## [Table B1. Moving the effective month of L1 for SPY](tables/table_20.csv)
 
@@ -188,7 +188,7 @@ Page 20
 
 Notes. CAGR and maximum drawdown at month-ends (DD) are percentages for March 2006–December 2025. BRK.A earned 11.52% with a −44.49% DD. Ret. counts 120-month windows equaling or exceeding BRK.A’s CAGR. Both requires an equal or shallower drawdown as well. Every count has a denominator of 119, with consecutive starts from March 2006 through January 2016. At 1× there is no borrowing. L1 and 1.20× use bills plus 100 bp and trading costs. Equity sorts pay trading costs even at 1×. See Appendix F.
 
-SPY 90/10 holds 90% SPY and 10% bills at entry and each January. The U.S. market is the French broad portfolio. S&P TR is the total return index. SPY and QQQ are funds. Table A3 and Table A4 define the remaining rows.
+SPY 90/10 resets to 90% SPY and 10% bills each January. I treat French’s U.S. market (MKT) as a stock portfolio with assumed monthly turnover of 0.35% even at 1×. SPY, QQQ and S&P TR incur no extra charge at 1×. See Tables A3–A4 for the stock rules.
 
 ## [Table D2. Every complete SPY holding period from February 1993](tables/table_27.csv)
 
@@ -212,11 +212,11 @@ Notes. K is the number of Table 2 rules with this first eligible month. M counts
 
 Page 24
 
-Notes. March 2006–December 2025, 238 months. BRK.A earned 11.52% a year. Interest and Trading are annualized bp of equity (monthly decimal mean × 120,000). The final columns show net CAGRs (%) at zero, one and two times estimated trading costs (TC). All three retain borrowing costs at bills plus 100 bp. Targets reset monthly. The zero case leaves expenses already reflected in SPY’s adjusted prices in place.
+Notes. March 2006–December 2025, 238 months. BRK.A earned 11.52% annually. Interest and Trading are annualized bp of equity (monthly mean × 120,000). Net CAGRs (%) vary estimated trading costs (TC) at fixed borrowing costs of bills plus 100 bp. SPY’s embedded expenses remain. Starting each of the 29 portfolios on its Table 2 date, I find that the 0×, 1× and 2× tests at L1 and bills plus 100 bp give 16, 15 and 7 return matches and 8, 5 and 3 joint matches.
 
-Turnover and spreads. I match stock sorts to Frey et al., Tidy Finance Factor Library. Assuming equal trading on the two legs, I assign half the long–short spread cost to the long leg. Reported turnover already halves gross trades across both legs. I use it directly for purchases plus sales per dollar invested, and divide the allocated spread cost by that amount to estimate the one-way half-spread.
+Turnover and spreads. I assign half of the long–short spread cost from Frey et al. to the long side, assuming equal trading on both legs. Reported turnover already halves gross trades across both legs. I use it as purchases plus sales per dollar on one leg. Dividing allocated cost by that turnover gives the one-way half-spread.
 
-Commissions. Through 2006 I multiply revenue per trading dollar by the commission share of revenue and divide by two for one side of the trade (French 2008, Table V). I assume 5 bp in 2007–2009, 3 bp in 2010–2019 and 1 bp in 2020–2025 per dollar traded. These are estimates. The replication files identify the proxy for each rule.
+Commissions. Through 2006 I use revenue per traded dollar times the commission share of revenue (French 2008, Table V). A transfer on the NYSE generally counts once in volume (Appendix E). The equal split between buyer and seller is my assumption. It is separate from French’s adjustment to Nasdaq volume. For 2006, ½ × 11 × (12.2 + 13.7)/32.1 = 4.44 bp per side. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 in 2020–2025. Cost inputs and assumptions.
 
 ## [Table G1. The observations behind the comparisons](tables/table_31.csv)
 
