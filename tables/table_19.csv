@@ -1,0 +1,18 @@
+﻿Code,Portfolio,Eligible,N,Match,Pass,±1,Both,Pass + DD
+TV1,"Low volatility, 1m",2006-03,119,94,109,34,94,109
+IV1,"Low residual risk, 1m",2006-03,119,101,118,20,88,88
+VR1,"Both measures, 1m",2006-03,119,118,119,32,97,98
+TV1_20,"Low vol., 1m, 20%",2006-03,119,114,119,12,114,119
+IV1_20,"Low residual, 1m, 20%",2006-03,119,117,119,8,58,58
+AG,Low asset growth,2008-09,89,84,87,15,41,44
+GPA,Gross profitability,2013-05,33,31,31,8,0,0
+RMW_L,High operating profit,2015-05,9,5,8,8,0,0
+CMA_L,Low investment,2015-05,9,0,5,5,0,0
+FF5,Five long sleeves,2015-05,9,1,5,5,0,0
+BMXOP,Value and profit,2015-05,9,0,0,0,0,0
+TV60,"Low volatility, 60d",2016-02,0,—,—,—,—,—
+IV60,"Low residual risk, 60d",2016-02,0,—,—,—,—,—
+VR60,"Both measures, 60d",2016-02,0,—,—,—,—,—
+TV60_20,"Low vol., 60d, 20%",2016-02,0,—,—,—,—,—
+IV60_20,"Low residual, 60d, 20%",2016-02,0,—,—,—,—,—
+QUAL,High quality,2019-04,0,—,—,—,—,—

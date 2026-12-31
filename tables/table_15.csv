@@ -1,0 +1,30 @@
+﻿Code,Event,Holdings,Before,After
+PE,1960-09,Highest 30% by earnings/price,—,—
+BETA,1973-01,Lowest 20% by market beta,1.86,-0.26
+DP,1974-06,Highest 30% by dividend yield,3.55,0.97
+BM,1981-01,Highest 30% by book/market,5.32,1.90
+SIZE,1981-04,Smallest 30% by market value,3.02,-1.19
+SMB_L,1993-03,"Three small-stock value groups, equally weighted",2.14,-0.10
+HML_L,1993-03,"High book/market, half small and half big",5.28,0.93
+FF3,1993-03,"Market, SMB_L and HML_L, one third each",2.57,0.44
+MOM66,1993-04,"Top 10% over months -7 to -2, six cohorts",4.45,3.63
+CF,1995-01,Highest 30% by cash flow/price,3.47,0.63
+MOM,1996-04,"Winners over -12 to -2, half small and half big",5.46,2.29
+CAR4,1997-04,"Three FF3 sleeves and MOM, one fourth each",3.00,1.03
+TV1,2006-03,Lowest decile of prior-month volatility,-1.33,0.59
+IV1,2006-03,Lowest decile of prior-month residual volatility,-0.36,2.29
+VR1,2006-03,Equal parts TV1 and IV1,-0.80,1.48
+TV1_20,2006-03,Equal parts first two TV1 deciles,-0.33,1.10
+IV1_20,2006-03,Equal parts first two IV1 deciles,0.94,1.47
+AG,2008-09,Bottom 30% by growth in total assets,3.11,0.32
+GPA,2013-05,Top decile of gross profit/assets,2.46,-0.37
+RMW_L,2015-05,"High operating profitability, size balanced",2.46,-1.07
+CMA_L,2015-05,"Low investment, size balanced",3.44,-2.08
+FF5,2015-05,"Market, small, value, profit and investment",2.45,-1.74
+BMXOP,2015-05,Top book/market and profit quintiles jointly,5.72,-15.32
+TV60,2016-02,Lowest decile of 60-day variance,0.54,-2.78
+IV60,2016-02,Lowest decile of 60-day residual variance,1.39,0.64
+VR60,2016-02,Equal parts TV60 and IV60,1.00,-1.02
+TV60_20,2016-02,Lowest quintile of 60-day variance,0.92,-0.54
+IV60_20,2016-02,Lowest quintile of 60-day residual variance,1.12,0.34
+QUAL,2019-04,"High quality, half small and half big",2.47,-3.71

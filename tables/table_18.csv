@@ -1,0 +1,13 @@
+﻿Code,Portfolio,Eligible,N,Match,Pass,±1,Both,Pass + DD
+PE,High earnings/price,1989-07,121,73,84,33,0,0
+BETA,Low beta,1989-07,121,65,81,36,44,52
+DP,High dividend yield,1989-07,121,52,92,55,14,14
+BM,High book/market,1989-07,121,56,73,43,0,0
+SIZE,Small stocks,1989-07,121,54,76,32,0,0
+SMB_L,"Small, style balanced",1993-03,121,67,80,34,1,1
+HML_L,"Value, size balanced",1993-03,121,51,68,38,0,0
+FF3,"Market, size, value",1993-03,121,72,94,40,0,0
+MOM66,Six-month winners,1993-04,121,105,115,18,0,0
+CF,High cash flow/price,1995-01,121,61,70,27,1,1
+MOM,12–2 winners,1996-04,121,85,107,40,1,1
+CAR4,FF3 plus momentum,1997-04,121,80,99,44,0,0

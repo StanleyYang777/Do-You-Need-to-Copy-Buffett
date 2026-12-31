@@ -1,0 +1,7 @@
+﻿Series,First usable date,Source and treatment
+Berkshire and U.S. market,1970-01,Annual reports for BRK. Goyal’s monthly S&P series.
+Long-only research series,1968-01,"French, Global-q and AQR. French supplies U.S. stocks and bills."
+BRK.A and BRK.B,1980-03 / 1996-05,FMP closing prices. Class B enters only in market equity.
+S&P 500 total return,1988-02,FMP index returns. Financing tests start in July 1989.
+SPY and QQQ,1993-02 / 1999-04,"FMP dividend-adjusted prices, first full month."
+MSCI ACWI All Cap,2008-01,"MSCI month-end levels, gross total return in U.S. dollars."

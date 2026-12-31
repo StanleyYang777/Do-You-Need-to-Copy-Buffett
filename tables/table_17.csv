@@ -1,0 +1,9 @@
+﻿Rule,Financing measure,Early CAGR,Late mean L,Late CAGR,Late MDD
+L1,"Parent and insurers, net",11.00,1.126,12.12,-55.20
+L2,"Group financing, net",11.00,1.272,13.51,-58.84
+L3,"Group financing, gross",10.91,1.494,14.92,-65.47
+L4,Group liabilities less cash,11.01,1.603,16.13,-67.16
+L5,L1 with book equity,9.67,1.167,12.22,-58.41
+L1H,Higher parent estimate,11.20,1.126,12.13,-55.20
+L1I,Add investment deferred tax,—,1.193,12.52,-57.53
+L1N,Add net deferred tax,—,1.261,13.21,-58.26

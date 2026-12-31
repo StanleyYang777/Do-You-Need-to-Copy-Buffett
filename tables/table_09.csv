@@ -1,0 +1,5 @@
+﻿Strategy,Final wealth,MDD (%),Return matches,Both tests
+"SPY, no borrowing","$79,337",-50.78,77,44
+"SPY, fixed 1.10×","$90,167",-54.55,94,20
+"SPY, fixed 1.20×","$102,030",-58.07,98,2
+"SPY, variable L1","$98,567",-55.20,111,30
