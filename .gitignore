@@ -18,3 +18,9 @@ inputs/qqq_volume.csv
 inputs/research_returns.csv
 inputs/sleeves.csv
 .DS_Store
+
+inputs/account_citations.csv
+inputs/proxy_months.csv
+inputs/french_2008.csv
+*.docx
+*.pdf

@@ -48,13 +48,14 @@ python reproduce.py --msci raw/historyIndex.xls
 python checks.py --msci raw/historyIndex.xls
 python comparisons.py
 python audit.py
+python check_costs.py --f1
 python rebuild_tables.py
 python figures.py
 ```
 
 Without MSCI, `python reproduce.py` builds the other calculations in results_without_msci. With the workbook it builds results. The complete table comparison expects the full run and stops on the first differing row. Rebuilt tables are written separately. The verification uses CSV cells at published precision. The independent checks recalculate returns and drawdowns from underlying prices, the two early interest-free exceptions and the 90/10 share ledger.
 
-This revision was checked using archived monthly research inputs, the original MSCI export, independent recursions, and all 34 table comparisons. The earlier download audit is described above. This is a portfolio-level reconstruction. It starts from prepared accounting observations, fiscal-year assignments and modeled trading inputs. Those inputs are provided here. The release contains no raw market price history, provider workbooks, API keys or private manuscript.
+This revision was checked using archived monthly research inputs, the original MSCI export, independent recursions, and all 31 table comparisons. The earlier download audit is described above. This is a portfolio-level reconstruction. It starts from prepared accounting observations, fiscal-year assignments and modeled trading inputs. Those inputs are provided here. See [cost inputs and assumptions](COSTS.md) for the checks available before and after rebuilding the monthly accounts. The release contains no raw market price history, provider workbooks, API keys or private manuscript.
 
 For the controls that do not require the global series, run `python comparisons.py --folder results_without_msci` after the reduced rebuild. This regenerates the dated premiums, paired windows, fixed cohorts and annual ratios. The complete display comparison needs all assets, including the original global benchmark.
 

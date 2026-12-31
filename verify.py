@@ -23,7 +23,7 @@ def main():
     factors=rows('data/main_portfolios')
     codes={row['code'] for row in factors}
     check(len(codes)==len(factors)==29,'Portfolio coverage')
-    for m,answers in [('Base',set()),('Free',{'BM','HML_L'})]:
+    for m,answers in [('Base',set()),('Bills',set()),('Free',{'BM','HML_L'})]:
         group=[r for r in hist if r['first']=='1970' and r['last']=='1989' and r['model']==m and r['code'] in codes]
         check(len(group)==29 and {r['code'] for r in group if float(r['cagr'])>=brk}==answers,m)
     print('1970–1989   0 of 29 matched at bills + 100 bp. 2 of 29 at zero interest.')
@@ -59,7 +59,7 @@ def main():
     for name,m,b in [('SPY90',3,3),('SPY',15,0)]:
         q=next(r for r in rows('data/rolling_counts') if r['code']==name and r['start']=='2014-04' and r['years']=='10' and r['model']=='One')
         check((int(q['n']),int(q['match']),int(q['both']))==(22,m,b),'Ten-year counts')
-    check(len(rows('tables/map'))==34,'Table count')
+    check(len(rows('tables/map'))==31,'Table count')
     checkpoints=rows('data/annual_curves')
     check([int(d['fy']) for d in checkpoints]==list(range(1965,2026)),'All fiscal years')
     for k in ('L1','L2','L3','L4','L5'):
@@ -93,6 +93,13 @@ def main():
             check(r['pre_start']=='1968-01' and monthnum(r['pre_end'])+1==monthnum(r['post_start']),'Consecutive date intervals')
     winners=[v for v in factors if float(v['Base'])>=float(v['brk']) and float(v['DD'])>=float(v['BRK_DD'])]
     check(len(winners)==5 and sum(int(r['n'])<120 for r in winners)==4,'Joint matches')
+    check({r['code'] for r in winners}=={'TV1_20','IV60','VR60','TV60_20','IV60_20'},'Joint match identities')
+    check(sum(float(r['DD'])<float(r['BRK_DD']) for r in factors)==22,'Deeper drawdowns')
+    panel=[r for r in rows('data/fixed_menus') if r['menu']=='12']
+    check(len(panel)==226 and all(0<=int(r['both'])<=int(r['match'])<=12 for r in panel),'Figure 1 count limits')
+    j=next(r for r in panel if r['start']=='2006-01')
+    check((j['end'],j['match'],j['both'])==('2015-12','5','0'),'Figure 1 example')
+    print('22 deeper drawdowns. All five joint matches use total or residual volatility. Figure 1 counts verified.')
     for code,n,c,b in [('SPY',276,141,30),('PE',319,207,55),('MOM66',274,165,0),('TV1_20',119,114,114)]:
         candidates=[r for r in rows('data/rolling_counts') if r['code']==code and r['model']=='Base' and r['years']=='10']
         r=min(candidates,key=lambda d:d['start'])

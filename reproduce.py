@@ -152,39 +152,16 @@ def segment(y1,y2):return slice(f'{y1}-01',f'{y2}-12')
 def historical(k,sig,bp):
  l=L[sig] if isinstance(sig,str) else sig
  return gain(H[k],l,H.RF,np.nan if bp is None else bp)
-hist=[];annualwins=[];blocks=[]
+hist=[]
 for y1,y2 in eras()+[(1970,2025),(1990,2025)]:
  t=segment(y1,y2);b=brk(y1,y2)
  for k in ['CRSP_SP','MKT']+K:
-  for tag,sig,bp in [('One',1,100),('Free','A_L1',None),('Bills','A_L1',0),('Base','A_L1',100),('High','A_L1',300),('Triple',3,None)]+([(m,m,100) for m in L if m[0]!='B' and m[-1] not in 'IN'] if k=='CRSP_SP' else []):
+  for tag,sig,bp in [('One',1,100),('Free','A_L1',None),('Bills','A_L1',0),('Base','A_L1',100),('High','A_L1',300)]+([(m,m,100) for m in L if m[0]!='B' and m[-1] not in 'IN'] if k=='CRSP_SP' else []):
    ret=historical(k,sig,bp).loc[t].to_numpy()
-   if (ret<=-1).any():
-    assert tag=='Triple'
-    continue
+   assert np.all(ret>-1)
    g=rate(ret);d=dd(ann(ret))
    hist.append([y1,y2,k,tag,len(ret),g,b,g-b,d,np.mean(L.loc[t,sig]) if isinstance(sig,str) else sig])
-   if tag=='Base' and k in K and (y1,y2) in eras():
-    for y in range(y1,y2-8):
-     if f'{y}-01'>=Q.at[k,'event']:
-      b0=brk(y,y+9);g0=rate(ret[12*(y-y1):12*(y-y1+10)])
-      annualwins.append([y1,y2,k,y,g0,b0,g0-b0])
 save(pd.DataFrame(hist,columns='first last code model n cagr brk gap year_end_dd mean_L'.split()),'hindsight')
-save(pd.DataFrame(annualwins,columns='first last code jan_start cagr brk gap'.split()),'available_decades')
-# Common resampling indices within each era, independent across the two eras.
-for width in [1,3,5]:
- rng=np.random.default_rng(20261230+width)
- def draw():
-  i=rng.integers(20,size=(20000,(19+width)//width))
-  return ((i[:,:,None]+np.arange(width))%20).reshape(20000,-1)[:,:20]
- ind=[draw(),draw()]
- for tag,lev in [('One',1.),('Fixed120',1.2),('L1','A_L1')]:
-  b=[]
-  for j,(y1,y2) in enumerate([eras()[0],eras()[2]]):
-   x=ann(historical('CRSP_SP',lev,100).loc[segment(y1,y2)])
-   y=AR.brka_AR.loc[y1:y2].to_numpy()
-   b.append(rate(x[ind[j]],1)-rate(y[ind[j]],1))
-  blocks.append([width,tag,*np.percentile(b[1]-b[0],[2.5,50,97.5])])
-save(pd.DataFrame(blocks,columns=['years_per_block','model','p025','p50','p975']),'bootstrap')
 # Publication comparisons ignore estimated trading costs on BOTH sides of the date.
 decay=[]
 for k in K:

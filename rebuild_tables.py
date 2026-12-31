@@ -1,4 +1,4 @@
-"""Rebuild and compare the 34 published panels at displayed precision."""
+"""Rebuild and compare the 31 published panels at displayed precision."""
 from pathlib import Path
 import re, csv
 import pandas as pd
@@ -155,6 +155,7 @@ for t,u in [('1999-04','2025-12'),*periods[1:3],('2022-01','2022-12')]:
 tbl(['Dates','BRK.A','SPY','QQQ','BRK.A DD','SPY DD','QQQ DD'],rows,[1.61,.76,.67,.65,.95,.84,.87],9.95,2.3,div=[2,4])
 
 page+=1
+
 cap('Table 8. The cost of financing an investment in SPY')
 rows=[]
 for m,label in [('One','SPY, no borrowing'),('Free','L1, free borrowing'),('Bills','L1, bills only'),('Base','L1, bills +100 bp'),('High','L1, bills +300 bp'),('F120','Fixed 1.20×, +100 bp')]:
@@ -294,20 +295,26 @@ for t in starts:
  def v0(k,mo):return f(z(k,t,mo).cagr) if k=='SPTR' or t>='1993-02' else '—'
  rows.append([t,len(j),vv(b.n),f(b.brk),f(b.mean_L,3)]+[v0(k,mo) for k in ['SPTR','SPY','SPY90'] for mo in ['One','Base']])
 tbl(['Start','K','M','BRK.A','Mean L','Index\n1×','Index\nL1','SPY\n1×','SPY\nL1','90/10\n1×','90/10\nL1'],rows,[.85,.35,.47,.68,.73,.61,.62,.59,.61,.62,.63],9.45,2.45,div=[7])
-page+=1
-cap('Table E2. Calendar decades wholly contained in each historical period')
-rows=[]
-av=load('available_decades')
-for (lo,hi),b in av.groupby(['first','last']):
- n1=len(b);c0=sum(b.gap>=0)
- rows.append([str(lo)+'–'+str(hi),f'{lo}–{hi-9}',b.jan_start.nunique(),n1,c0,f(100*c0/n1,1),sum(b.gap>=-1)])
-tbl(['Period','Entry years','Starts','Pairs','Matches','Rate (%)','≥ −1'],rows,[1.15,1.14,.7,.69,.87,.9,.64],10.25,2.9,left=[1])
-cap('Table E3. Change in the market’s CAGR gap to Berkshire, in percentage points')
-a=load('bootstrap').set_index(['years_per_block','model'])
-rows=[]
-for y in [1,3,5]:
- rows.append([str(y)+' year'+('s' if y>1 else '')]+[f(a.at[(y,m),'p025'])+' to '+f(a.at[(y,m),'p975']) for m in ['One','Fixed120','L1']])
-tbl(['Block length','No borrowing','Fixed 1.20×','Variable L1'],rows,[1.22,1.67,1.63,1.51],10.4,3.15)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 page+=1
 page+=1
 cap('Table F1. Trading-cost sensitivity on a common sample')
@@ -315,16 +322,19 @@ rows=[]
 for k,mo,label in [('SPY','Base','SPY'),('BETA','Base','BETA'),('MOM66','Base','MOM66'),('IV1','Base','IV1'),('TV1_20','Base','TV1_20'),('TV1_20','F120','TV1_20')]:
  q=z(k,'2006-03',mo)
  rows.append([label,'1.20×' if mo=='F120' else 'L1']+fmt(q.finance_bp,q.cost_bp,q.zero_tc,q.cagr,q.double_tc))
-tbl(['Asset','Scale','Interest','Trading','Zero cost','Base cost','Twice cost'],rows,[1,.69,.86,.81,.96,.96,1.02],10.35,2.95,div=[6])
+tbl(['Asset','Scale','Interest','Trading','0× TC','1× TC','2× TC'],rows,[1,.69,.86,.81,.96,.96,1.02],10.35,2.95,div=[6])
+
+
+
+
+
+
+
+
+
+
 page+=1
-cap('Table F2. What the investor paid under the baseline exposure rule')
-rows=[]
-for k in K:
- q=z(k,span(k));h=z(k,span(k),'High')
- rows.append([k,span(k),f(q.mean_L,3),f(q.finance_bp),f(h.finance_bp),f(q.cost_bp),f(q.zero_tc),f(q.cagr),f(q.double_tc)])
-tbl(['Code','Entry','Mean L','I +100','I +300','Trading','No TC','Net','2 × TC'],rows,[.87,.73,.71,.71,.73,.73,.67,.64,.67],9.7,1.63,left=[1],div=[6,9,10,11,12,13,18,19,20,24,29])
-page+=1
-cap('Table F3. The observations behind the comparisons')
+cap('Table G1. The observations behind the comparisons')
 rows=[
 ['Berkshire annual','1965–2025','Annual change in per-share market value. Fiscal year transitions precede the historical tests.'],
 ['Annual financing','1965–2025','61 annual accounts. FY 1988 is the first fiscal year with a dated filing usable here.'],
@@ -346,8 +356,8 @@ for j,(num,title,rows) in enumerate(tables):
  tx.append([j+1,num,title])
 pd.DataFrame(tx,columns=['table','page','heading']).to_csv(td/'map.csv',index=False)
 
-assert len(tx)==34
-for fname in ['map.csv']+[f'table_{i:02d}.csv' for i in range(1,35)]:
+assert len(tx)==31
+for fname in ['map.csv']+[f'table_{i:02d}.csv' for i in range(1,32)]:
  def readcsv(folder):
   with (ROOT/folder/fname).open(encoding='utf-8-sig',newline='') as fp:return list(csv.reader(fp))
  reference=readcsv('tables')
@@ -356,4 +366,4 @@ for fname in ['map.csv']+[f'table_{i:02d}.csv' for i in range(1,35)]:
   for i,(a,b) in enumerate(zip(reference,result)):
    if a!=b: raise ValueError((fname,'row',i+1,'reference',a,'rebuilt',b))
   raise ValueError((fname,len(reference),len(result)))
-print('All 34 table panels agree, including headings and page locators.')
+print('All 31 table panels agree, including headings and page locators.')

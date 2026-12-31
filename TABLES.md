@@ -2,6 +2,16 @@
 
 The page numbers refer to the January 1, 2027 working paper. Dollar amounts use USD. A dash means no observation. For definitions, see [methods](METHODS.md).
 
+## [Figure 1. Ten-year outcomes for a fixed set of twelve portfolios](figures/figure_1_decades.png)
+
+Page 7
+
+Notes. Each date starts a 120-month investment. Panel A subtracts BRK.A’s CAGR from the median of the twelve Table 2A portfolios and from the S&P 500 Total Return Index, in percentage points. Panel B counts portfolios, from 0 to 12, at each start. The solid line counts those earning at least BRK.A’s CAGR. The dashed line counts the subset whose maximum drawdown was also no deeper. Panel B excludes the index. For the January 2006 start (vertical line), five of twelve matched growth through December 2015. None met both tests.
+
+Costs. Debt costs bills plus 100 bp at filing-based L1. Turnover and rebalancing incur a half-spread plus commission. I use Frey et al. for stock proxies and assume 0.35% monthly turnover for the index. One-way commissions follow French (2008, Table V) through 2006. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 thereafter (Table F1).
+
+[Cost formulas, assumptions and proxy sources](COSTS.md)
+
 ## [Table 1 · Panel A. All portfolios available at the start of each period](tables/table_01.csv)
 
 Page 2
@@ -24,7 +34,7 @@ Page 3
 
 Notes. Each row starts in the indicated month and ends in December 2025. M counts monthly returns. BRK.A is Berkshire’s Class A stock. The six return columns report annualized compound growth in percent. The final two columns show the worst peak-to-trough loss at monthly closes (MDD, %, including initial wealth) for L1 +100 and BRK.A. A less negative MDD is better.
 
-1× uses no debt. The 1.10× and 1.20× targets reset monthly at bills plus 100 bp a year. L1 uses the latest eligible balance sheet, with +100 or +300 bp over bills on borrowing only. Idle cash earns bills. Portfolio returns include estimated trading costs. BRK.A is held as observed. All tests use unrounded observations. Appendix A defines each code and date. Appendices B and F give the financing equations, data sources, and costs.
+1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Net returns deduct estimated turnover and adjustment costs using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
 
 ## [Table 2B. Portfolios eligible from 2006 onward, through December 2025](tables/table_04.csv)
 
@@ -32,7 +42,7 @@ Page 4
 
 Notes. Each row starts in the indicated month and ends in December 2025. M counts monthly returns. BRK.A is Berkshire’s Class A stock. The six return columns report annualized compound growth in percent. The final two columns show the worst peak-to-trough loss at monthly closes (MDD, %, including initial wealth) for L1 +100 and BRK.A. A less negative MDD is better.
 
-1× uses no debt. The 1.10× and 1.20× targets reset monthly at bills plus 100 bp a year. L1 uses the latest eligible balance sheet, with +100 or +300 bp over bills on borrowing only. Idle cash earns bills. Portfolio returns include estimated trading costs. BRK.A is held as observed. All tests use unrounded observations. Appendix A defines each code and date. Appendices B and F give the financing equations, data sources, and costs.
+1× uses no debt. Fixed targets reset monthly at bills plus 100 bp. L1 uses the latest eligible accounts, with +100 or +300 bp on debt. Idle cash earns bills. Net returns deduct estimated turnover and adjustment costs using spread proxies from Frey et al. and the commission schedule in Table F1. BRK.A is held as observed. Appendix A defines the rules and dates. Appendices B and F give the equations. Tests use unrounded data.
 
 ## [Table 3 · Panel A. Every ten-year start available to each individual portfolio](tables/table_05.csv)
 
@@ -76,7 +86,7 @@ Panel C varies the spread on L1 borrowing from 0 to 500 bp. Parity is the annual
 
 Page 7
 
-Notes. Starts run through January 2016. Return and Both count matches to BRK.A as in Table 3. Each rate divides the preceding count by 276. ΔCAGR and ΔMDD are median SPY-minus-BRK.A differences in pp. A positive ΔMDD means a shallower drawdown. Fixed targets borrow at bills plus 100 bp. Levered paths include trading costs.
+Notes. SPY permits 276 starts from February 1993 through January 2016. Each rate divides the count to its left by 276. ΔCAGR and ΔMDD are median SPY less BRK.A differences in pp. Positive ΔMDD means a shallower loss. Fixed targets pay bills plus 100 bp. Scaled funds incur modeled trading costs (Table F1).
 
 ## [Table 6 · Panel A. Investing $10,000 from April 2014 through December 2025](tables/table_11.csv)
 
@@ -100,13 +110,13 @@ Notes. CAGRs and maximum month-end drawdowns (DD) are percentages. BRK.A earned 
 
 Page 9
 
-Notes. The first three numeric columns are CAGRs (%). The last three are maximum drawdown at monthly closess (%). The first row uses the full adjusted QQQ price history available for complete monthly returns. Other rows are selected subperiods. QQQ is a retrospective illustration of index composition.
+Notes. The first three numeric columns are CAGRs (%). The last three are maximum drawdown at monthly closes (%). The first row uses the full adjusted QQQ price history available for complete monthly returns. Other rows are selected subperiods. QQQ is a retrospective illustration of index composition.
 
 ## [Table 8. The cost of financing an investment in SPY](tables/table_15.csv)
 
 Page 10
 
-Notes. January 2006–December 2025, 240 monthly returns. Mean L is average target exposure in multiples of equity. Interest and Trading are annualized arithmetic charges in bp of equity, each equal to 120,000 times the mean monthly charge in decimals. CAGR and maximum drawdown at monthly closes (MDD) are percentages. Wealth is the ending value of $10,000. BRK.A grew to $85,173 with an 11.31% CAGR and −44.49% MDD. The spread applies only to debt. See Appendix F for the monthly recursion.
+Notes. January 2006–December 2025. Mean L averages 240 monthly targets. Interest and Trading are annualized basis points of equity, or 120,000 times the mean monthly decimal charge. Only debt incurs interest. Trading includes estimated turnover and rebalancing (Table F1). Wealth starts at $10,000. BRK.A ended at $85,173 with an 11.31% CAGR and a −44.49% maximum month-end drawdown (MDD).
 
 ## [Table A1. Unlevered return premiums before and after each reference study](tables/table_16.csv)
 
@@ -198,35 +208,19 @@ Page 22
 
 Notes. K is the number of Table 2 rules with this first eligible month. M counts monthly returns. Mean L is average exposure under the filing-based L1. Other numeric entries are CAGRs (%). Index is the S&P 500 Total Return Index. SPY uses adjusted fund prices. The 90/10 mix holds SPY and bills, resetting in January. At L1, the whole position is scaled, with bills plus 100 bp on borrowing and trading costs. At 1× these benchmarks bear no additional trading charge. A dash denotes absent fund history. See Appendix F.
 
-## [Table E2. Calendar decades wholly contained in each historical period](tables/table_30.csv)
+## [Table F1. Trading-cost sensitivity on a common sample](tables/table_30.csv)
 
-Page 23
+Page 24
 
-Notes. Each January admits all rules whose event month has arrived. Starts counts distinct January entries. Pairs counts rule–start combinations. Matches require a ten-year CAGR at least equal to Berkshire’s annual series. Rate divides Matches by Pairs. ≥ −1 permits a 1 pp annual shortfall. Each ten-year window ends in December within its own period. I use prior-year L1 in January, bills plus 100 bp, and zero trading costs. The disclosure-based monthly test appears separately in Table C1.
+Notes. March 2006–December 2025, 238 months. BRK.A earned 11.52% a year. Interest and Trading are annualized bp of equity (monthly decimal mean × 120,000). The final columns show net CAGRs (%) at zero, one and two times estimated trading costs (TC). All three retain borrowing costs at bills plus 100 bp. Targets reset monthly. The zero case leaves expenses already reflected in SPY’s adjusted prices in place.
 
-## [Table E3. Change in the market’s CAGR gap to Berkshire, in percentage points](tables/table_31.csv)
+Turnover and spreads. I match stock sorts to Frey et al., Tidy Finance Factor Library. Assuming equal trading on the two legs, I assign half the long–short spread cost to the long leg. Reported turnover already halves gross trades across both legs. I use it directly for purchases plus sales per dollar invested, and divide the allocated spread cost by that amount to estimate the one-way half-spread.
 
-Page 23
+Commissions. Through 2006 I multiply revenue per trading dollar by the commission share of revenue and divide by two for one side of the trade (French 2008, Table V). I assume 5 bp in 2007–2009, 3 bp in 2010–2019 and 1 bp in 2020–2025 per dollar traded. These are estimates. The replication files identify the proxy for each rule.
 
-Notes. For each exposure rule I compute the market CAGR less Berkshire CAGR in 2006–2025, then subtract the corresponding gap in 1970–1989. The market is Goyal’s dividend-inclusive S&P series. Financing and costs follow Table E2. Cells give the 2.5th and 97.5th percentiles over 20,000 paired circular block resamples. I use the same sampled years for both assets within an era and independent draws across eras.
-
-## [Table F1. Trading-cost sensitivity on a common sample](tables/table_32.csv)
+## [Table G1. The observations behind the comparisons](tables/table_31.csv)
 
 Page 25
-
-Notes. March 2006–December 2025. Interest and Trading are annualized bp of account equity under the baseline, as defined in Table 8. The last three columns are CAGRs (%) when the monthly trading charge is multiplied by 0, 1, or 2. Each case retains interest at bills plus 100 bp on borrowing. BRK.A earned 11.52%. Trading assumptions are held fixed across cost multipliers. The 1.20× row resets monthly.
-
-## [Table F2. What the investor paid under the baseline exposure rule](tables/table_33.csv)
-
-Page 26
-
-Notes. All periods end in December 2025. Mean L averages monthly disclosure-based L1 targets. I +100 and I +300 are annualized borrowing charges in bp of equity at the indicated annual spread over the one-month bill rate. Trading is the estimated annualized trading charge (bp) at +100. Both arithmetic charges equal 120,000 times their monthly decimal averages. They can differ from changes in CAGR because the return compounds.
-
-No TC, Net, and 2 × TC are CAGRs (%) after borrowing at bills plus 100 bp, with zero, baseline, and doubled trading costs. The net column reproduces the L1 +100 column of Tables 2A and 2B. In F.2 notation the return for multiplier m is g − mC. Keeping exposure and financing terms fixed gives the same starting date and gross return path for each comparison. Table A1 identifies the publication dates. Tables A3–A4 specify the holdings.
-
-## [Table F3. The observations behind the comparisons](tables/table_34.csv)
-
-Page 27
 
 Notes. All return months use the previous close as the starting value. For price levels P, the monthly return is the current P divided by the preceding P, less one. TR means total return. The research and financial statement panels have different lengths. The common end date for investment performance is December 2025.
 

@@ -1,4 +1,9 @@
-﻿Block length,No borrowing,Fixed 1.20×,Variable L1
-1 year,2.78 to 36.61,4.01 to 37.63,2.98 to 37.49
-3 years,4.13 to 33.10,5.82 to 34.45,8.08 to 33.88
-5 years,6.20 to 31.99,8.03 to 32.99,9.79 to 32.00
+﻿Series,Coverage or start,Observation and use
+Berkshire annual,1965–2025,Annual change in per-share market value. Fiscal year transitions precede the historical tests.
+Annual financing,1965–2025,61 annual accounts. FY 1988 is the first fiscal year with a dated filing usable here.
+Research returns,1968-01–2025-12,"696 common months for 29 long-only strategies, the broad market, bills, and the historical S&P portfolio."
+BRK.A and BRK.B,1980-03 / 1996-05,First monthly price levels. Class A measures returns. Both classes enter market equity.
+S&P 500 TR,1988-02,First total return from two consecutive month-ends. Financed tests begin in July 1989.
+Trading inputs,1989-07–2025-12,"438 months per rule, with a half-spread, commission, and turnover assumption."
+SPY and QQQ,1993-02 / 1999-04,First full months of dividend-adjusted fund returns.
+MSCI ACWI All Cap,2008-01–2025-12,216 monthly gross total returns in U.S. dollars from 217 levels starting in December 2007.

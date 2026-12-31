@@ -28,8 +28,5 @@ table,page,heading
 27,21,Table D2. Every complete SPY holding period from February 1993
 28,21,Table D3. Expanding the set of portfolios while holding dates fixed within rows
 29,22,Table E1. Same-date alternatives through December 2025
-30,23,Table E2. Calendar decades wholly contained in each historical period
-31,23,"Table E3. Change in the market’s CAGR gap to Berkshire, in percentage points"
-32,25,Table F1. Trading-cost sensitivity on a common sample
-33,26,Table F2. What the investor paid under the baseline exposure rule
-34,27,Table F3. The observations behind the comparisons
+30,24,Table F1. Trading-cost sensitivity on a common sample
+31,25,Table G1. The observations behind the comparisons

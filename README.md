@@ -2,20 +2,30 @@
 
 Chih Chung Yang · January 1, 2027 working paper · Last return month December 2025
 
-Could investors have kept pace with Berkshire Hathaway using strategies they could read about at the time, with exposure based on the most recent usable Berkshire report? The simulation charges the investor a market borrowing rate. It does not assume that investors had access to insurance float.
+What can investors learn from Buffett if they cannot select stocks as he did? This study asks whether they could have matched Berkshire’s returns and drawdowns with published strategies or a broad index. The investor uses a financing ratio estimated from Berkshire’s latest eligible accounts, pays for trades and borrows at Treasury bills plus one percentage point in the baseline test. Insurance float and a callable margin loan have different risks.
+
+The early record was exceptionally hard to match. At later entry dates even the index often kept up. A more transferable lesson is to arrange financing that lets the investor withstand a large loss. The comparison cannot isolate the effects of company size, imitation or shifts in market leadership.
 
 ## Read the evidence
 
 | Question | Finding | Tables and data |
 | --- | --- | --- |
-| What if the investor knew all 29 rules in 1970? | No rule matched Berkshire in 1970–1989 at bills plus 100 bp. With free funding, two value rules did. | [Historical results](data/hindsight.csv) · [Adjacent start years](data/early_dates.csv) |
-| How many matched from their eligible dates? | 15 of 29 matched the CAGR, 5 also matched drawdown, and 4 of those 5 had less than ten years. | [Table 2A](tables/table_03.csv) · [Table 2B](tables/table_04.csv) · [Charges](tables/table_33.csv) |
+| What if the investor knew all 29 rules in 1970? | No rule matched Berkshire in 1970–1989 even at the bill rate. With free funding, two value rules did. | [Historical results](data/hindsight.csv) · [Adjacent start years](data/early_dates.csv) |
+| How many matched from their eligible dates? | 15 of 29 matched growth. Berkshire had a smaller drawdown in 22 comparisons. Only five met both tests. All five selected for low total or residual volatility. Four share the same 119 months. | [Table 2A](tables/table_03.csv) · [Table 2B](tables/table_04.csv) · [Trading costs](tables/table_30.csv) |
 | Do dates matter? | Holding the same twelve rules fixed, the median number matching return moved from eight to seven across the two start groups. | [Fixed choices](data/fixed_menus.csv) · [Figure 1](figures/figure_1_decades.png) |
 | Was borrowing necessary? | At the six later start dates, the S&P 500 matched five times unlevered and six times at L1. | [Table 4A](tables/table_07.csv) · [Market returns](tables/table_29.csv) |
 | What if one held SPY? | Over all 276 decades, L1 raised return matches from 86 to 141 and lowered joint matches from 44 to 30. | [Table 5](tables/table_10.csv) · [All holding periods](tables/table_27.csv) |
 | How close was the trust allocation? | From April 2014, 90% SPY and 10% bills earned 12.47% a year against 12.59% for BRK.A. One month later the ordering reverses. | [Table 6A](tables/table_11.csv) · [Timing](tables/table_12.csv) |
 
 [Every table with its notes](TABLES.md) · [Methods and equations](METHODS.md) · [Signal definitions](data/portfolio_key.csv) · [Filing sources](data/filing_sources.csv)
+
+## How to read Figure 1
+
+Each date begins a new ten-year investment. The top panel plots annualized return gaps in percentage points. The lower panel counts portfolios out of a fixed twelve. The solid line counts those matching or beating Berkshire’s CAGR. The dashed line counts the subset whose maximum drawdown was also no deeper. The index is excluded from the count. For January 2006 through December 2015 the two numbers are 5 and 0.
+
+![Ten-year investments in a fixed set of twelve portfolios](figures/figure_1_decades.png)
+
+The investor pays bills plus 100 bp on debt and a half-spread plus commission on turnover and rebalancing. The scaled index assumes monthly underlying turnover of 0.35%. See [Frey et al.](https://huggingface.co/datasets/tidy-finance/factor-library) for the proxies, [French (2008), Table V](https://doi.org/10.1111/j.1540-6261.2008.01368.x) for the inputs through 2006, and [cost calculations](COSTS.md) for the one-way commission assumptions of 5 bp in 2007–2009, 3 bp in 2010–2019 and 1 bp thereafter.
 
 ## Follow the dates
 
@@ -26,6 +36,6 @@ Could investors have kept pace with Berkshire Hathaway using strategies they cou
 
 ## Reproduce
 
-Run `python verify.py` with Python 3.10 or later for a quick offline check. It requires only the standard library. For a full rebuild, follow [DATA.md](DATA.md). The full procedure compares all 34 table panels at published precision, checks 305 annual financing estimates and all 4,164 paired windows, and regenerates both figures. Source data access may be required.
+Run `python verify.py` with Python 3.10 or later for a quick offline check. It requires only the standard library. For a full rebuild, follow [DATA.md](DATA.md). The full procedure compares all 31 table panels at published precision, checks 305 annual financing estimates and all 4,164 paired windows, and regenerates both figures. A full rebuild requires separately obtained source data. Run `python check_costs.py` for the cost schedules and add `--f1` after rebuilding the monthly series.
 
 The public tree excludes the manuscript, price histories, third-party return series, provider workbooks, and credentials. The author specified the research questions and comparisons. OpenAI’s ChatGPT assisted with implementation, English drafting, and verification. The tests are historical comparisons with hypothetical borrowing terms.
