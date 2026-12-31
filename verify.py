@@ -24,7 +24,7 @@ def main():
     codes={row['code'] for row in factors}
     check(len(codes)==len(factors)==29,'Portfolio coverage')
     for m,answers in [('Base',set()),('Free',{'BM','HML_L'})]:
-        group=[r for r in hist if r['first']=='1970' and r['model']==m and r['code'] in codes]
+        group=[r for r in hist if r['first']=='1970' and r['last']=='1989' and r['model']==m and r['code'] in codes]
         check(len(group)==29 and {r['code'] for r in group if float(r['cagr'])>=brk}==answers,m)
     print('1970–1989   0 of 29 matched at bills + 100 bp. 2 of 29 at zero interest.')
     rules={r['strategy']:r for r in rows('inputs/strategies')}
@@ -57,9 +57,48 @@ def main():
     check_close(float(a['brk']),12.59,.005,'Berkshire return')
     check(float(v['2014-03']['gap'])<float(a['gap'])<0<float(v['2014-05']['gap']),'Start-month sensitivity')
     for name,m,b in [('SPY90',3,3),('SPY',15,0)]:
-        q=next(r for r in rows('data/rolling_counts') if r['code']==name and r['start']=='2014-04' and r['model']=='One')
+        q=next(r for r in rows('data/rolling_counts') if r['code']==name and r['start']=='2014-04' and r['years']=='10' and r['model']=='One')
         check((int(q['n']),int(q['match']),int(q['both']))==(22,m,b),'Ten-year counts')
-    check(len(rows('tables/map'))==25,'Table count')
+    check(len(rows('tables/map'))==34,'Table count')
+    checkpoints=rows('data/annual_curves')
+    check([int(d['fy']) for d in checkpoints]==list(range(1965,2026)),'All fiscal years')
+    for k in ('L1','L2','L3','L4','L5'):
+        check(sum(math.isfinite(float(r[k])) for r in checkpoints)==61,'Annual series')
+    one=rows('data/all_decades')
+    series=rows('data/matched_decades')
+    check(len(series)==len({(r['code'],r['start']) for r in series})==4164,'Unique portfolio-window pairs')
+    check(len({r['start'] for r in series})==319,'Distinct starts')
+    check(len(one)==29 and sum(int(r['eligible_decades'])==0 for r in one)==6,'C1 rows')
+    def monthnum(m):
+        y,n=m.split('-')
+        return 12*int(y)+int(n)
+    for r in one:
+        q=[z for z in series if z['code']==r['code']]
+        count=max(0,int(r['n'])-119)
+        check(len(q)==count==int(r['eligible_decades']),r['code'])
+        if not count:continue
+        check([monthnum(z['start']) for z in q]==list(range(monthnum(r['start']),monthnum('2016-01')+1)),'Start coverage')
+        check(all(monthnum(z['end'])-monthnum(z['start'])==119 for z in q),'Months in window')
+        above=sum(float(z['delta'])>=0 for z in q)
+        both=sum(float(z['delta'])>=0 and float(z['dd_delta'])>=0 for z in q)
+        wins=sum(float(z['vs_sp'])>0 for z in q)
+        check((above,both,wins)==tuple(int(float(r[x])) for x in ['match','both','beat_sp']),r['code'])
+    dated=[r for r in rows('data/dated_premiums') if r['years']=='0']
+    check(len(dated)==29 and len(rows('data/portfolio_key'))==29,'Every strategy has a date and recipe')
+    for r in dated:
+        check(r['entry']==max(r['event'],'1989-07') and r['post_start']==max(r['event'],'1968-01') and r['post_end']=='2025-12','Publication windows')
+        if r['code']=='PE':
+            check(r['pre_n']=='0' and r['pre_premium']=='' and round(float(r['post_premium']),2)==2.41,'PE post only')
+        else:
+            check(r['pre_start']=='1968-01' and monthnum(r['pre_end'])+1==monthnum(r['post_start']),'Consecutive date intervals')
+    winners=[v for v in factors if float(v['Base'])>=float(v['brk']) and float(v['DD'])>=float(v['BRK_DD'])]
+    check(len(winners)==5 and sum(int(r['n'])<120 for r in winners)==4,'Joint matches')
+    for code,n,c,b in [('SPY',276,141,30),('PE',319,207,55),('MOM66',274,165,0),('TV1_20',119,114,114)]:
+        candidates=[r for r in rows('data/rolling_counts') if r['code']==code and r['model']=='Base' and r['years']=='10']
+        r=min(candidates,key=lambda d:d['start'])
+        check((int(r['n']),int(r['match']),int(r['both']))==(n,c,b),'Earliest start '+code)
+    print('All 29 strategies, 305 annual points and 4,164 paired ten-year comparisons verified.')
+
     print('April 2014 through December 2025   90/10 12.47%, Berkshire 12.59%.')
     print('Summary checks passed. For a monthly reconstruction, follow DATA.md.')
 if __name__=='__main__':

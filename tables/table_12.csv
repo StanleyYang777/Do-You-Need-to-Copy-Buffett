@@ -1,4 +1,4 @@
-﻿Investment,Starts,Match,Pass,Both,Median gap (pp)
-100% SPY,22,15,20,0,0.33
-"90% SPY, 10% bills",22,3,13,3,-0.76
-"90% S&P index, 10% bills",22,3,15,3,-0.66
+﻿Start,Entry rule,Months,BRK.A,SPY,90/10,Gap (pp)
+2014-03,Pre-release close,142,13.22,13.54,12.45,-0.77
+2014-04,First full month,141,12.59,13.56,12.47,-0.12
+2014-05,One month later,140,12.39,13.60,12.50,+0.12

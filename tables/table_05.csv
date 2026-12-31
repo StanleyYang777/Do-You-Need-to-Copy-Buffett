@@ -1,4 +1,4 @@
-﻿Comparison,Rules,Before (pp),After (pp),Smaller premium,Lower CAGR
-All available months,28,2.33,-0.36,23,13
-Five years on each side,28,0.94,0.42,17,8
-Ten years on each side,20,1.47,1.23,8,9
+﻿Group,Rules,Eligible,Short,Pairs,Min. N,Max. N
+First twelve,12,12,0,"3,411",226,319
+Later seventeen,17,11,6,753,9,119
+All portfolios,29,23,6,"4,164",9,319

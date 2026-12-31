@@ -1,18 +1,18 @@
-﻿Code,Portfolio,Eligible,N,Match,Pass,±1,Both,Pass + DD
-TV1,"Low volatility, 1m",2006-03,119,94,109,34,94,109
-IV1,"Low residual risk, 1m",2006-03,119,101,118,20,88,88
-VR1,"Both measures, 1m",2006-03,119,118,119,32,97,98
-TV1_20,"Low vol., 1m, 20%",2006-03,119,114,119,12,114,119
-IV1_20,"Low residual, 1m, 20%",2006-03,119,117,119,8,58,58
-AG,Low asset growth,2008-09,89,84,87,15,41,44
-GPA,Gross profitability,2013-05,33,31,31,8,0,0
-RMW_L,High operating profit,2015-05,9,5,8,8,0,0
-CMA_L,Low investment,2015-05,9,0,5,5,0,0
-FF5,Five long sleeves,2015-05,9,1,5,5,0,0
-BMXOP,Value and profit,2015-05,9,0,0,0,0,0
-TV60,"Low volatility, 60d",2016-02,0,—,—,—,—,—
-IV60,"Low residual risk, 60d",2016-02,0,—,—,—,—,—
-VR60,"Both measures, 60d",2016-02,0,—,—,—,—,—
-TV60_20,"Low vol., 60d, 20%",2016-02,0,—,—,—,—,—
-IV60_20,"Low residual, 60d, 20%",2016-02,0,—,—,—,—,—
-QUAL,High quality,2019-04,0,—,—,—,—,—
+﻿Code,Reference study,History,Investment rule
+TV1,Ang et al. (2006),1967-01,Global-q Tv1. Lowest decile of the prior month’s daily return volatility.
+IV1,Ang et al. (2006),1967-01,Global-q Ivff1. Lowest decile of the prior month’s daily three-factor residual volatility.
+VR1,Ang et al. (2006),1967-01,Equal weights in TV1 and IV1.
+TV1_20,Ang et al. (2006),1967-01,Half in each of the lowest two Tv1 deciles.
+IV1_20,Ang et al. (2006),1967-01,Half in each of the lowest two Ivff1 deciles.
+AG,Cooper et al. (2008),1963-07,French INV. Lowest 30% of annual asset growth.
+GPA,Novy-Marx (2013),1967-01,Global-q GPA. Highest decile of gross profit divided by total assets.
+RMW_L,Fama and French (2015),1963-07,Average small and large high operating-profitability cells in French size × OP.
+CMA_L,Fama and French (2015),1963-07,Average small and large low investment cells in French size × INV.
+FF5,Fama and French (2015),1963-07,"One fifth each in the market, the nine-cell small portfolio, HML_L, RMW_L, and CMA_L."
+BMXOP,Fama and French (2015),1963-07,One French 5 × 5 cell. Both BE/ME and OP are in their highest quintiles.
+TV60,Fama and French (2016),1963-07,French VAR. Lowest decile of daily return variance.
+IV60,Fama and French (2016),1963-07,French RESVAR. Lowest decile of residual variance.
+VR60,Fama and French (2016),1963-07,Half in TV60 and half in IV60.
+TV60_20,Fama and French (2016),1963-07,French VAR. Single lowest value-weighted quintile.
+IV60_20,Fama and French (2016),1963-07,French RESVAR. Single lowest value-weighted quintile.
+QUAL,Asness et al. (2019),1957-07,AQR U.S. quality. Average small and large high-quality excess returns and add AQR’s bill return once.

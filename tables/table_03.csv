@@ -1,7 +1,13 @@
-﻿Series,First usable date,Source and treatment
-Berkshire and U.S. market,1970-01,Annual reports for BRK. Goyal’s monthly S&P series.
-Long-only research series,1968-01,"French, Global-q and AQR. French supplies U.S. stocks and bills."
-BRK.A and BRK.B,1980-03 / 1996-05,FMP closing prices. Class B enters only in market equity.
-S&P 500 total return,1988-02,FMP index returns. Financing tests start in July 1989.
-SPY and QQQ,1993-02 / 1999-04,"FMP dividend-adjusted prices, first full month."
-MSCI ACWI All Cap,2008-01,"MSCI month-end levels, gross total return in U.S. dollars."
+﻿Code,Start,M,BRK.A,1×,1.10×,1.20×,L1 +100,L1 +300,L1 MDD,BRK.A MDD
+PE,1989-07,438,13.88,12.11,12.78,13.42,13.40,13.04,-60.60,-44.49
+BETA,1989-07,438,13.88,9.12,9.58,10.01,10.02,9.67,-47.64,-44.49
+DP,1989-07,438,13.88,10.79,11.37,11.93,11.93,11.58,-60.81,-44.49
+BM,1989-07,438,13.88,11.75,12.34,12.89,12.78,12.43,-66.10,-44.49
+SIZE,1989-07,438,13.88,10.16,10.50,10.78,10.73,10.38,-62.50,-44.49
+SMB_L,1993-03,394,13.31,10.42,10.87,11.27,11.27,10.95,-59.51,-44.49
+HML_L,1993-03,394,13.31,11.31,11.89,12.42,12.38,12.06,-66.21,-44.49
+FF3,1993-03,394,13.31,10.98,11.56,12.11,11.93,11.61,-60.02,-44.49
+MOM66,1993-04,393,13.27,12.97,13.64,14.25,13.57,13.25,-68.62,-44.49
+CF,1995-01,372,12.35,11.61,12.27,12.90,12.84,12.52,-55.14,-44.49
+MOM,1996-04,357,11.00,10.65,11.21,11.72,11.40,11.09,-56.36,-44.49
+CAR4,1997-04,345,11.14,10.57,11.13,11.65,11.47,11.15,-58.48,-44.49

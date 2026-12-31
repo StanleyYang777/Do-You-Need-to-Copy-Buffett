@@ -1,26 +1,35 @@
 table,page,heading
-1,2,A. Annual compound returns and the number of portfolios matching Berkshire
-2,2,"B. The two exceptions at L1 with interest-free financing, 1970–1989"
-3,2,Data sources and first observations
-4,3,Exhibit 2A Twelve long-only portfolios available by January 2006
-5,3,How did the portfolios change after publication?
-6,4,Exhibit 2B Seventeen long-only portfolios admitted after January 2006
-7,5,A. Annual compound returns (%)
-8,5,B. What if lenders charge more?
-9,5,"C. Moving the start one month at a time, 2006–2025"
-10,6,"A. One investment through December 2025, without borrowing"
-11,6,B. How much depends on the starting month?
-12,6,C. Ten-year investments beginning in April 2014 or later
-13,7,"A. A common global starting date, January 2008–December 2025"
-14,7,B. A liquid alternative without borrowing
-15,8,A1 Long-only holdings and the premium over the U.S. market
-16,9,B1 A reconstruction of L1 from selected year-ends
-17,9,B2 Alternative exposure definitions and release dates
-18,10,"C1 Twelve earlier portfolios, rolling starts from January 2006"
-19,10,"C2 Seventeen later portfolios, rolling starts from the eligible month"
-20,11,D1 Full-period results and ten-year match counts
-21,11,D2 Changing the holding period for SPY at L1
-22,12,E1 Market benchmarks from each eligible date
-23,12,E2 How many strategies were available at the start of a decade?
-24,12,E3 Change in the annual return gap between the first and last eras
-25,13,"F1 Trading cost sensitivity, March 2006–December 2025"
+1,2,Table 1 · Panel A. All portfolios available at the start of each period
+2,2,"Table 1 · Panel B. The two exceptions with free loans, January 1970–December 1989"
+3,3,"Table 2A. Portfolios eligible before 2006, from entry through December 2025"
+4,4,"Table 2B. Portfolios eligible from 2006 onward, through December 2025"
+5,5,Table 3 · Panel A. Every ten-year start available to each individual portfolio
+6,5,Table 3 · Panel B. Twelve portfolios held fixed from April 1997
+7,6,Table 4 · Panel A. Matched entry dates through December 2025
+8,6,Table 4 · Panel B. Buying SPY for three consecutive decades
+9,6,Table 4 · Panel C. The price of financing SPY and the drawdown incurred
+10,7,"Table 5. All 276 ten-year investments in SPY, February 1993–December 2025"
+11,8,"Table 6 · Panel A. Investing $10,000 from April 2014 through December 2025"
+12,8,"Table 6 · Panel B. Adjacent starting months, all ending in December 2025"
+13,9,"Table 7 · Panel A. The same 216 months, January 2008–December 2025"
+14,9,Table 7 · Panel B. QQQ with no borrowing
+15,10,Table 8. The cost of financing an investment in SPY
+16,11,Table A1. Unlevered return premiums before and after each reference study
+17,12,Table A2. Matched horizons and the composition of the sample
+18,13,Table A3. The first twelve portfolios in Table 2A
+19,14,Table A4. The seventeen portfolios in Table 2B
+20,16,Table B1. Moving the effective month of L1 for SPY
+21,17,Table B2. Adjacent twenty-year periods with all 29 rules known in advance
+22,17,Table B3. Financing definitions on a historical index and a traded fund
+23,18,Table C1. All ten-year windows for the 29 long-only portfolios
+24,19,Table C2. Five-year windows from each rule’s first eligible month
+25,19,Table C3. The 22 complete decades after the trustee letter
+26,20,Table D1. One common period and 119 common ten-year starts
+27,21,Table D2. Every complete SPY holding period from February 1993
+28,21,Table D3. Expanding the set of portfolios while holding dates fixed within rows
+29,22,Table E1. Same-date alternatives through December 2025
+30,23,Table E2. Calendar decades wholly contained in each historical period
+31,23,"Table E3. Change in the market’s CAGR gap to Berkshire, in percentage points"
+32,25,Table F1. Trading-cost sensitivity on a common sample
+33,26,Table F2. What the investor paid under the baseline exposure rule
+34,27,Table F3. The observations behind the comparisons
