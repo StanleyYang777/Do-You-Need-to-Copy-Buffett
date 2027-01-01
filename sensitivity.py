@@ -121,6 +121,17 @@ for case in ['base','full_commission_pre2007']:
 narrow=c[c.scenario=='full_commission_pre2007'].set_index('code')
 bcost=c[c.scenario=='base'].set_index('code')
 assert (narrow.annual_trading_bp>bcost.annual_trading_bp).sum()==17
+
+# Table 2 uses a common exposure schedule from each strategy's own entry date.
+assert [round(v,3) for v in (L.mean(), L.max(), L.min(), L.loc['2006-03':].mean())]==[1.157,1.307,0.881,1.126]
+assert L[L<1].index.equals(L.loc['2025-03':].index)
+assert ledger.loc[2025,'F_signal']==176000 and eligible.max()==2024
+one=base.One>=base.brk
+funded=base.Base>=base.brk
+assert len(base)==29 and one.sum()==5 and funded.sum()==15 and funded[one].all()
+mom_gap=narrow.loc['MOM66','cagr']-narrow.loc['MOM66','brk']
+assert round(mom_gap,2)==0.03
+print(f'L1 mean {L.mean():.3f}, peak {L.max():.3f}, matches at 1x {one.sum()} and L1 {funded.sum()}, full-commission MOM66 lead {mom_gap:.5f} pp')
 print(c[c.scenario=='decile_proxy'].to_string(index=False))
 save(c,'cost_sensitivity')
 

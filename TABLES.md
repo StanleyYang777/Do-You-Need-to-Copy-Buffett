@@ -12,6 +12,14 @@ Costs. Debt costs bills plus 100 bp at filing-based L1. Turnover and rebalancing
 
 [Cost formulas, assumptions and proxy sources](COSTS.md)
 
+## [Figure 2. Financing estimates at each fiscal year-end](figures/figure_2_leverage.png)
+
+Page 15
+
+Notes. Each line connects 61 uncapped fiscal year-end estimates (305 observations). Horizontal lines mark 1× and the 3× trading cap. The vertical line marks the first dated report usable for trading. FY 2025 uses reported float of approximately $176 billion and first qualifies in April 2026, after the return sample ends. Sources include annual reports, archived statements, SEC filings and share prices.
+
+[Annual observations and first eligible dates](data/annual_curves.csv)
+
 ## [Table 1 · Panel A. All portfolios available at the start of each period](tables/table_01.csv)
 
 Page 2
@@ -216,7 +224,7 @@ Notes. March 2006–December 2025, 238 months. BRK.A earned 11.52% annually. Int
 
 Turnover and spreads. I assign half of the long–short spread cost from Frey et al. to the long side, assuming equal trading on both legs. Reported turnover already halves gross trades across both legs. I use it as purchases plus sales per dollar on one leg. Dividing allocated cost by that turnover gives the one-way half-spread.
 
-Commissions. Through 2006 I use revenue per traded dollar times the commission share of revenue (French 2008, Table V). A transfer on the NYSE generally counts once in volume (Appendix E). The equal split between buyer and seller is my assumption. It is separate from French’s adjustment to Nasdaq volume. For 2006, ½ × 11 × (12.2 + 13.7)/32.1 = 4.44 bp per side. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 in 2020–2025. Cost inputs and assumptions.
+Commissions. Through 2006 I multiply revenue per traded dollar by the commission share of revenue (French 2008, Table V). NYSE volume generally counts a transfer once (Appendix, Section E). French adjusts Nasdaq volume to compute turnover in his Figure 1. Table V does not specify whether he used the same adjustment. Double counting could understate unit costs. I assume buyer and seller split commissions equally. For 2006, ½ × 11 × (12.2 + 13.7)/32.1 = 4.44 bp per side. I assume 5 bp in 2007–2009, 3 in 2010–2019 and 1 in 2020–2025. Cost inputs and assumptions.
 
 ## [Table G1. The observations behind the comparisons](tables/table_31.csv)
 
